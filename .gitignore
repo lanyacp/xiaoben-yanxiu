@@ -1,0 +1,27 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 临时与构建
+*.log
+*.tmp
+.staging-*/
+backup/
+
+# 原书语料与蒸馏中间产物（不公开，避免对原作构成实质性替代）
+corpus/
+candidates/
+rejected/
+verified_*.md
+.cangjie/

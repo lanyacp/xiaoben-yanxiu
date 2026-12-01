@@ -1,0 +1,1634 @@
+schema_version: 1
+bundle_id: bundle.xiaoben-yanxiu
+book:
+  title: 中小学校本研修的设计与实施
+  author: 张晓、李珂、王秀英、迟淑玲等（北京市海淀区教师进修学校团队）
+  year: 教育科学出版社「新时代教师培训丛书」
+  one_liner: 把校本研修从「做过了」变成「真实解决教育教学问题并促进教师专业成长」
+entry:
+  name: xiaoben-yanxiu
+  description: 面向中小学一线教师、教研组长、教师培训负责人的校本研修设计与实施顾问。当用户要规划学校研修、带教研组做主题研修、写研修方案、做需求调研、定主题与目标、设计研修课程、组织课堂观察、做研修评价与成果固化时使用；也接口语化提问，如「研修怎么搞」「教研组活动怎么设计」「公开课评课怎么弄」「研修效果怎么汇报」。触发词：校本研修、教研组研修、研修方案、需求调研、研修主题、研修课程、课堂观察、研修评价、school-based
+    research, teacher professional development。不适用于：学科教学答疑、讲座排期、无关行政事务。
+  core_principles:
+  - 校本研修＝为了学校、在学校中、基于学校；研真实问题，修解决问题能力。
+  - 四步闭环：需求调研→主题与课程设计→实施与调整→评价与改进，评价新问题是下一轮输入。
+  - 先规划制度团队，再谈活动设计；校长是第一责任人，教研组是落地单元。
+  - 需求要看四维度：社会、组织、岗位、教师本人。
+  - 主题过四道闸：重要性、挑战性、可行性、生长性。
+  - 课程守四原则：一致性、递进性、均衡性、多样性。
+  - 评价分四级：反应、学习、行为、结果；后两级必须延迟评。
+  - 成果要固化：研修实践→过程提炼→形成成果→反哺实践。
+  out_of_scope:
+  - 学科教学答疑
+  - 讲座会议排期
+  - 无关的学校行政事务
+  - 政策原文解读
+  stop_conditions:
+  - 用户只想找一份现成方案照抄：先确认校情与需求，不要直接套模板。
+  - 用户学校缺乏基本教研时间与负责人：先解决组织保障，再谈四步流程。
+  - 用户要评价「某位教师是否合格」：这是人事考核，不是研修评价，应说明边界。
+  workflow:
+  - step: Step 1 — 判断接不接
+    io: 输入：用户原话。输出：接单 / 不接单 + 一句理由。
+    actions:
+    - 命中「不适用」：说明边界并给替代方向，结束。
+    - 命中「边界与判停」任一条：接单，但先按该条处理，不走常规流程。
+    - 都不命中：进入 Step 2。
+  - step: Step 2 — 定位能力卡
+    io: 输入：用户意图中的动作与对象。输出：1 张卡路径。
+    actions:
+    - 按「能力路由」表意图列匹配；未中再查 capability-index.md。
+    - 两处都未中：说明超出本书范围，不硬套。
+    - 完成标准：能说出加载哪张卡、依据哪个意图。
+  - step: Step 3 — 读卡并执行
+    io: 输入：卡路径。输出：按该卡 E 段走完的回答。
+    actions:
+    - 先读 R / I / A1 建立判断，再按 E 段逐条执行，对照完成标准。
+    - 用 B 段检查越界；跨域最多再加 1 张（见卡末 composes-with）。
+    - E 段有判停条件时，先判停再继续。
+  - step: Step 4 — 输出前自检
+    io: 输入：草稿回答。输出：最终回答。
+    actions:
+    - 给的是可执行步骤，不是原则复述？
+    - 有具体工具、表格字段名或时间节点？
+    - 说明了不适用或需补充信息的情形？
+    - 涉及方案或评价时，提示了闭环回流或延迟评价？
+  output_spec:
+  - 三段式：**先给判断**（一句话结论）→ **再做拆解**（编号步骤或表格）→ **最后给自检**（3–5 条可勾选）。
+  - 涉及方案、调研、课程表、评价表，直接给可填写的字段名与列名，不只说「设计一个表」。
+  - 引用书中框架保留原名（如「四道闸」「四级评价」「七要素」），便于回查原书。
+  - 不写「要重视」「要加强」「因地制宜」这类无法执行的话；每条建议都能落到动作或时点。
+  - 默认先给最小可行版（一人、一学期、两次活动也能跑），再给标准版。
+  checkpoints:
+  - 涉及校级三年/五年规划、跨学期方案、对外报送材料时：先确认三件事——学段学科、可用的固定教研时间、现有调研材料，再动笔。
+  - 用户要求「直接给成品」或「校情你编」时：明确拒绝编造，只给标注「待填校情」的空骨架，并索取最小信息。
+  - 用户只说「研修怎么搞」「帮我弄个研修」这类过宽请求时：先问 1–2 个定位问题（学段学科、要解决的具体问题、谁能牵头），再决定走四步流程还是先补组织保障，不要一次性倾倒全套流程。
+  display_name: 校本研修设计实施
+  display_name_en: School-based Research Design & Implementation
+  version: 1.0.0
+  author: 李亚威
+  license: Complete terms in LICENSE.txt
+  agent_created: true
+  description_zh: 面向中小学一线教师、教研组长、教师培训负责人的校本研修设计与实施顾问。覆盖研修整体规划、需求调研、主题筛选、目标设定、课程设计、课堂观察、实施激活、评价改进与成果固化全流程，并提供可直接填写的方法、工具与模板。
+  description_en: An advisor for designing and implementing school-based teacher professional development in primary and secondary schools. Covers needs analysis, topic screening, objective setting, curriculum
+    design, classroom observation, implementation, evaluation and outcome consolidation, with ready-to-use methods, tools and templates for teachers and subject-group leaders.
+router_entry:
+  name: xiaoben-yanxiu
+  description: 校本研修设计与实施的来源路由入口，按意图加载对应能力卡。
+promotion_budget: 8
+capabilities:
+- capability_id: cap.xiaoben-yanxiu.philosophy-six-shifts
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: philosophy-six-shifts
+  title: 校本研修理念转型六转向
+  importance: critical
+  importance_rationale: 全书总纲，第一章第二节主体内容，所有后续能力的判据来源
+  one_liner: 研修没效果先查理念坐标：六个转向逐项定位，找到最该转的那一端。
+  intents:
+  - 判断校本研修是否走偏
+  - 诊断研修为什么没效果
+  - 理解六个理念转型
+  keywords:
+  - 校本研修
+  - 理念转型
+  - 六个转向
+  - 以师为本
+  - 能力导向
+  - 内力驱动
+  - philosophy shift
+  also_read:
+  - school-planning-seven-elements
+  - culture-intrinsic-motivation
+  - precision-four-layer
+  card: cards/philosophy-six-shifts.md
+  frontmatter:
+    description: 适用：研修没效果先查理念坐标：六个转向逐项定位，找到最该转的那一端。 典型情境——判断校本研修是否走偏；诊断研修为什么没效果。触发信号：校本研修、理念转型、六个转向、以师为本、能力导向、内力驱动。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v01
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.three-layer-collaboration
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: three-layer-collaboration
+  title: 区域—学校—教研组三层协同生态框架
+  importance: high
+  importance_rationale: 贯穿第一章序言、第二章、第五章的结构性框架
+  one_liner: 区域做顶层、学校做规划制度、教研组做活动落地，任一层缺位研修就不可持续。
+  intents:
+  - 区域学校教研组职责怎么分
+  - 研修推不动该找哪一层
+  - 区校协同怎么做
+  keywords:
+  - 三层协同
+  - 区域
+  - 学校
+  - 教研组
+  - 区校协同
+  - three layers
+  also_read:
+  - four-level-responsibility-chain
+  - school-planning-seven-elements
+  - region-ecology-three-elements
+  card: cards/three-layer-collaboration.md
+  frontmatter:
+    description: 适用：区域做顶层、学校做规划制度、教研组做活动落地，任一层缺位研修就不可持续。 典型情境——区域学校教研组职责怎么分；研修推不动该找哪一层。触发信号：三层协同、区域、学校、教研组、区校协同、three layers。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v02
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.precision-four-layer
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: precision-four-layer
+  title: 精准研修四精准
+  importance: high
+  importance_rationale: 第二章基本原则核心条目，连接需求与评价两端
+  one_liner: 精准＝需求、课程、形式、评价四处都对准，缺一处就是「大概齐」。
+  intents:
+  - 怎么做到精准研修
+  - 研修针对性不强
+  - 研修需求课程形式评价怎么对齐
+  keywords:
+  - 精准研修
+  - 四精准
+  - 针对性
+  - 精准定位
+  - precision training
+  also_read:
+  - philosophy-six-shifts
+  - curriculum-four-principles
+  - kirkpatrick-four-levels-delayed
+  - needs-analysis-four-dimensions
+  - training-method-selection
+  card: cards/precision-four-layer.md
+  frontmatter:
+    description: 适用：精准＝需求、课程、形式、评价四处都对准，缺一处就是「大概齐」。 典型情境——怎么做到精准研修；研修针对性不强。触发信号：精准研修、四精准、针对性、精准定位、precision training。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v03
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.three-participant-elements
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: three-participant-elements
+  title: 校本研修构成三要素：自我反思—同伴互助—专业引领
+  importance: high
+  importance_rationale: 校本研修的定义性构成，多处复现
+  one_liner: 自我反思、同伴互助、专业引领三要素缺一，研修就退化成听评课。
+  intents:
+  - 研修活动怎么设计才有效
+  - 研修缺什么要素
+  - 反思互助引领怎么配
+  keywords:
+  - 自我反思
+  - 同伴互助
+  - 专业引领
+  - 三要素
+  - reflection peer expert
+  also_read:
+  - three-role-division
+  - three-metaphor-culture-chain
+  card: cards/three-participant-elements.md
+  frontmatter:
+    description: 适用：自我反思、同伴互助、专业引领三要素缺一，研修就退化成听评课。 典型情境——研修活动怎么设计才有效；研修缺什么要素。触发信号：自我反思、同伴互助、专业引领、三要素、reflection peer expert。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v04
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.cognition-practice-spiral
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: cognition-practice-spiral
+  title: 认知—实践—总结螺旋上升循环
+  importance: high
+  importance_rationale: 课程设计的底层逻辑，第四章案例反复印证
+  one_liner: 按认知—实践—总结螺旋排课，经验才能从丰富到优化再到再造。
+  intents:
+  - 研修课程怎么排顺序
+  - 一个主题分几次做
+  - 研修为什么要有理论有实践有总结
+  keywords:
+  - 认知实践总结
+  - 螺旋
+  - 课程逻辑
+  - 经验改造
+  - spiral learning
+  also_read:
+  - four-step-implementation
+  - outcome-internalization-cycle
+  card: cards/cognition-practice-spiral.md
+  frontmatter:
+    description: 适用：按认知—实践—总结螺旋排课，经验才能从丰富到优化再到再造。 典型情境——研修课程怎么排顺序；一个主题分几次做。触发信号：认知实践总结、螺旋、课程逻辑、经验改造、spiral learning。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v05
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.school-planning-seven-elements
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: school-planning-seven-elements
+  title: 校本研修整体规划七要素与六步流程
+  importance: critical
+  importance_rationale: 第二章第一节主体，含可直接套用的规划框架模板
+  one_liner: 规划就写七块：发展基础与形势、指导思想、基本原则、工作目标、重点任务、组织保障、考核评价。
+  intents:
+  - 写校本研修三年五年规划
+  - 规划不会写
+  - 学校研修顶层设计
+  keywords:
+  - 整体规划
+  - 七要素
+  - 三年规划
+  - 五年规划
+  - 指导思想
+  - SMART
+  - school plan
+  also_read:
+  - philosophy-six-shifts
+  - four-step-implementation
+  - three-layer-collaboration
+  - four-level-responsibility-chain
+  - resource-three-types
+  card: cards/school-planning-seven-elements.md
+  frontmatter:
+    description: 适用：规划就写七块：发展基础与形势、指导思想、基本原则、工作目标、重点任务、组织保障、考核评价。 典型情境——写校本研修三年五年规划；规划不会写。触发信号：整体规划、七要素、三年规划、五年规划、指导思想、SMART。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v06
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.outcome-internalization-cycle
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: outcome-internalization-cycle
+  title: 成果固化循环（含"写"与"思"两条路径）
+  importance: high
+  importance_rationale: 第二章重点任务与第四章案例都落到成果固化
+  one_liner: 研修实践→过程提炼→形成成果→反哺实践，这个圈不闭上，研修就年年从零开始。
+  intents:
+  - 研修成果怎么积累
+  - 经验怎么变成可复用成果
+  - 研修年年从零开始
+  keywords:
+  - 成果固化
+  - 成果意识
+  - 反哺实践
+  - 课题研究
+  - outcome internalization
+  also_read:
+  - cognition-practice-spiral
+  - reflection-and-retrospection-toolkit
+  card: cards/outcome-internalization-cycle.md
+  frontmatter:
+    description: 适用：研修实践→过程提炼→形成成果→反哺实践，这个圈不闭上，研修就年年从零开始。 典型情境——研修成果怎么积累；经验怎么变成可复用成果。触发信号：成果固化、成果意识、反哺实践、课题研究、outcome internalization。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v07
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.four-level-responsibility-chain
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: four-level-responsibility-chain
+  title: 三层组织管理网络与校长第一责任
+  importance: high
+  importance_rationale: 第二章制度建构的首要制度，责任划分依据
+  one_liner: 领导小组决策、组织机构统筹、教研组落地，校长是第一责任人。
+  intents:
+  - 研修谁负责
+  - 研修组织架构怎么设
+  - 校长在研修中什么角色
+  keywords:
+  - 组织制度
+  - 领导小组
+  - 三级管理
+  - 校长第一责任人
+  - organization
+  also_read:
+  - three-layer-collaboration
+  - plc-three-attributes
+  - school-planning-seven-elements
+  - leader-eight-competencies
+  card: cards/four-level-responsibility-chain.md
+  frontmatter:
+    description: 适用：领导小组决策、组织机构统筹、教研组落地，校长是第一责任人。 典型情境——研修谁负责；研修组织架构怎么设。触发信号：组织制度、领导小组、三级管理、校长第一责任人、organization。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v08
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.plc-three-attributes
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: plc-three-attributes
+  title: 专业学习共同体三属性（含去行政化主张）
+  importance: high
+  importance_rationale: 第二章团队建设方向，去行政化的判断标准
+  one_liner: 专业性、学习性、合作性三条都占才叫专业学习共同体；只传达通知的是行政组。
+  intents:
+  - 教研组怎么变成学习共同体
+  - 团队不合作
+  - 共同体怎么建
+  keywords:
+  - 专业学习共同体
+  - 专业性
+  - 学习性
+  - 合作性
+  - PLC
+  - learning community
+  also_read:
+  - four-level-responsibility-chain
+  - three-metaphor-culture-chain
+  card: cards/plc-three-attributes.md
+  frontmatter:
+    description: 适用：专业性、学习性、合作性三条都占才叫专业学习共同体；只传达通知的是行政组。 典型情境——教研组怎么变成学习共同体；团队不合作。触发信号：专业学习共同体、专业性、学习性、合作性、PLC、learning community。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v09
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.leader-eight-competencies
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: leader-eight-competencies
+  title: 教研组长八项能力画像
+  importance: high
+  importance_rationale: 第二章团队建设与第五章培训者画像的交叉点
+  one_liner: 教研组长不是传声筒，要按八项能力画像选人、育人和评人。
+  intents:
+  - 教研组长要什么能力
+  - 怎么选培养教研组长
+  - 组长只会传达通知
+  keywords:
+  - 教研组长
+  - 八项能力
+  - 能力画像
+  - 领导力
+  - team leader
+  also_read:
+  - trainer-competency-portrait
+  - four-level-responsibility-chain
+  card: cards/leader-eight-competencies.md
+  frontmatter:
+    description: 适用：教研组长不是传声筒，要按八项能力画像选人、育人和评人。 典型情境——教研组长要什么能力；怎么选培养教研组长。触发信号：教研组长、八项能力、能力画像、领导力、team leader。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v10
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.three-level-evaluation
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: three-level-evaluation
+  title: 三层评价框架（整体／活动／教师个人）
+  importance: high
+  importance_rationale: 第二章评价制度框架，与柯氏四级互补
+  one_liner: 评价分三层：整体工作、单次活动、教师个人，三层指标不能混用。
+  intents:
+  - 研修评价评什么
+  - 评价体系怎么设计
+  - 评价指标怎么分层
+  keywords:
+  - 评价制度
+  - 整体评价
+  - 活动评价
+  - 教师评价
+  - evaluation system
+  also_read:
+  - full-process-evaluation-three-stages
+  - kirkpatrick-four-levels-delayed
+  card: cards/three-level-evaluation.md
+  frontmatter:
+    description: 适用：评价分三层：整体工作、单次活动、教师个人，三层指标不能混用。 典型情境——研修评价评什么；评价体系怎么设计。触发信号：评价制度、整体评价、活动评价、教师评价、evaluation system。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v11
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.resource-three-types
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: resource-three-types
+  title: 研修资源三类：课程／人力／物力
+  importance: medium
+  importance_rationale: 第二章重点任务之一，含资源建设清单
+  one_liner: 课程、人力、物力三类一起建，最容易被忽略的是「本校专家」这类人力资源。
+  intents:
+  - 研修资源怎么建
+  - 缺资源怎么办
+  - 课程资源和专家库怎么建
+  keywords:
+  - 资源建设
+  - 课程资源
+  - 专家库
+  - 物力资源
+  - resource building
+  also_read:
+  - internal-capacity-first
+  - school-planning-seven-elements
+  card: cards/resource-three-types.md
+  frontmatter:
+    description: 适用：课程、人力、物力三类一起建，最容易被忽略的是「本校专家」这类人力资源。 典型情境——研修资源怎么建；缺资源怎么办。触发信号：资源建设、课程资源、专家库、物力资源、resource building。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v12
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.four-step-implementation
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: four-step-implementation
+  title: 设计实施四步流程
+  importance: critical
+  importance_rationale: 全书主干工作流，第三章全章展开，第四章十案例验证
+  one_liner: 需求调研→主题与课程设计→实施与调整→评价与改进，评价发现的新问题是下一轮输入。
+  intents:
+  - 从哪开始做研修
+  - 研修方案怎么写
+  - 设计实施四步怎么走
+  keywords:
+  - 四步流程
+  - 需求调研
+  - 课程设计
+  - 研修实施
+  - 研修评价
+  - four-step process
+  - proposal
+  also_read:
+  - curriculum-four-principles
+  - needs-analysis-four-dimensions
+  - topic-screening-and-series
+  - full-process-evaluation-three-stages
+  - cognition-practice-spiral
+  - school-planning-seven-elements
+  - implementation-four-forces-five-dimensions
+  card: cards/four-step-implementation.md
+  frontmatter:
+    description: 适用：需求调研→主题与课程设计→实施与调整→评价与改进，评价发现的新问题是下一轮输入。 典型情境——从哪开始做研修；研修方案怎么写。触发信号：四步流程、需求调研、课程设计、研修实施、研修评价、four-step process。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v13
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.curriculum-four-principles
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: curriculum-four-principles
+  title: 课程设计四原则：一致性、递进性、均衡性、多样性
+  importance: critical
+  importance_rationale: 第三章课程设计核心准则，含三核心要素对齐
+  one_liner: 一致性、递进性、均衡性、多样性，四条缺一条课程就散。
+  intents:
+  - 课程设计对不对
+  - 研修活动怎么排
+  - 研修课程是否自洽
+  keywords:
+  - 一致性
+  - 递进性
+  - 均衡性
+  - 多样性
+  - 课程设计原则
+  - curriculum principles
+  also_read:
+  - four-step-implementation
+  - precision-four-layer
+  - curriculum-module-structure
+  - goal-setting-three-dimensions-abcd
+  card: cards/curriculum-four-principles.md
+  frontmatter:
+    description: 适用：一致性、递进性、均衡性、多样性，四条缺一条课程就散。 典型情境——课程设计对不对；研修活动怎么排。触发信号：一致性、递进性、均衡性、多样性、课程设计原则、curriculum principles。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v14
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.curriculum-module-structure
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: curriculum-module-structure
+  title: 研修课程层级结构：单元/模块—专题四要素
+  importance: high
+  importance_rationale: 第三章课程设计的结构骨架，含七栏课程安排表
+  one_liner: 学校层面用「单元/模块—专题」两级，教研组层面直接到专题；每个专题四要素齐全才算设计完。
+  intents:
+  - 研修课程怎么分层
+  - 专题怎么设计
+  - 课程安排表怎么填
+  keywords:
+  - 单元
+  - 模块
+  - 专题
+  - 课程安排表
+  - module design
+  also_read:
+  - curriculum-four-principles
+  - curriculum-logic-five-types
+  card: cards/curriculum-module-structure.md
+  frontmatter:
+    description: 适用：学校层面用「单元/模块—专题」两级，教研组层面直接到专题；每个专题四要素齐全才算设计完。 典型情境——研修课程怎么分层；专题怎么设计。触发信号：单元、模块、专题、课程安排表、module design。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v15
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.kirkpatrick-four-levels-delayed
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: kirkpatrick-four-levels-delayed
+  title: 柯氏四级评价与延迟评价
+  importance: critical
+  importance_rationale: 第三章评价节核心模型，含四级操作矩阵
+  one_liner: 反应、学习、行为、结果四级，后两级必须延迟评，当场打分只能证明老师满意。
+  intents:
+  - 研修效果怎么评
+  - 怎么证明研修有用
+  - 反应层学习层行为层结果层
+  keywords:
+  - 柯氏四级
+  - 反应层
+  - 学习层
+  - 行为层
+  - 结果层
+  - 延迟评价
+  - Kirkpatrick
+  also_read:
+  - goal-setting-three-dimensions-abcd
+  - precision-four-layer
+  - three-level-evaluation
+  - observation-rubric-six-dimensions
+  - full-process-evaluation-three-stages
+  card: cards/kirkpatrick-four-levels-delayed.md
+  frontmatter:
+    description: 适用：反应、学习、行为、结果四级，后两级必须延迟评，当场打分只能证明老师满意。 典型情境——研修效果怎么评；怎么证明研修有用。触发信号：柯氏四级、反应层、学习层、行为层、结果层、延迟评价。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v16
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.three-metaphor-culture-chain
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: three-metaphor-culture-chain
+  title: 三喻文化链式研修框架
+  importance: medium
+  importance_rationale: 第四章案例一的模式提炼，学校层面可复用
+  one_liner: 用「三喻文化」把老中青编成链，鲶鱼、伯乐、大鱼带小鱼各有角色。
+  intents:
+  - 新老教师怎么带
+  - 链式培训怎么设计
+  - 三喻文化是什么
+  keywords:
+  - 三喻文化
+  - 链式培训
+  - 大鱼带小鱼
+  - 师徒
+  - chain training
+  also_read:
+  - three-participant-elements
+  - plc-three-attributes
+  card: cards/three-metaphor-culture-chain.md
+  frontmatter:
+    description: 适用：用「三喻文化」把老中青编成链，鲶鱼、伯乐、大鱼带小鱼各有角色。 典型情境——新老教师怎么带；链式培训怎么设计。触发信号：三喻文化、链式培训、大鱼带小鱼、师徒、chain training。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v17
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.classroom-observation-1plus1
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: classroom-observation-1plus1
+  title: 课堂观察五维度与"1+1"模式
+  importance: high
+  importance_rationale: 第四章案例五的关键调整，实施环节的核心工具
+  one_liner: 观察维度从「5选1」改成「1+1」，每人聚焦一个点加一个共同点，观察才不流于形式。
+  intents:
+  - 听课怎么听出问题
+  - 课堂观察怎么设计
+  - 观察维度怎么选
+  keywords:
+  - 课堂观察
+  - 1+1模式
+  - 观察维度
+  - 听课评课
+  - classroom observation
+  also_read:
+  - training-method-selection
+  - observation-rubric-six-dimensions
+  - reflection-and-retrospection-toolkit
+  card: cards/classroom-observation-1plus1.md
+  frontmatter:
+    description: 适用：观察维度从「5选1」改成「1+1」，每人聚焦一个点加一个共同点，观察才不流于形式。 典型情境——听课怎么听出问题；课堂观察怎么设计。触发信号：课堂观察、1+1模式、观察维度、听课评课、classroom observation。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v18
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.observation-rubric-six-dimensions
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: observation-rubric-six-dimensions
+  title: 课堂观察六维度量表与三段操作法
+  importance: high
+  importance_rationale: 第三章实施工具，含可直接改用的量表结构
+  one_liner: 六维度量表要在观察前定好观察点，课后按「证据—分析—建议」三段写。
+  intents:
+  - 课堂观察量表怎么做
+  - 观察记录怎么写
+  - 量表观察点怎么定
+  keywords:
+  - 观察量表
+  - 六维度
+  - 观察点
+  - 三段操作法
+  - rubric
+  also_read:
+  - classroom-observation-1plus1
+  - kirkpatrick-four-levels-delayed
+  card: cards/observation-rubric-six-dimensions.md
+  frontmatter:
+    description: 适用：六维度量表要在观察前定好观察点，课后按「证据—分析—建议」三段写。 典型情境——课堂观察量表怎么做；观察记录怎么写。触发信号：观察量表、六维度、观察点、三段操作法、rubric。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v19
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.three-role-division
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: three-role-division
+  title: 研究共同体三股力量分工
+  importance: high
+  importance_rationale: 第二章团队建设与第四章案例的组织保障
+  one_liner: 骨干教师、教研组长、外部专家三股力量各有分工，别让专家包办一切。
+  intents:
+  - 研修团队怎么分工
+  - 专家和骨干怎么配合
+  - 谁来带研修
+  keywords:
+  - 骨干教师
+  - 教研组长
+  - 外部专家
+  - 分工
+  - role division
+  also_read:
+  - three-participant-elements
+  - internal-capacity-first
+  card: cards/three-role-division.md
+  frontmatter:
+    description: 适用：骨干教师、教研组长、外部专家三股力量各有分工，别让专家包办一切。 典型情境——研修团队怎么分工；专家和骨干怎么配合。触发信号：骨干教师、教研组长、外部专家、分工、role division。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v20
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.region-ecology-three-elements
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: region-ecology-three-elements
+  title: 区域生态三要素主线：培训者、研修资源、研修机制
+  importance: medium
+  importance_rationale: 第五章主线，对县区教研机构直接可用
+  one_liner: 区域抓三件事：培训者、研修资源、研修机制，而不是发文件查材料。
+  intents:
+  - 区域层面怎么推校本研修
+  - 区县教师发展中心做什么
+  - 区域生态怎么建
+  keywords:
+  - 区域生态
+  - 培训者
+  - 研修资源
+  - 研修机制
+  - regional ecology
+  also_read:
+  - five-system-elements
+  - three-layer-collaboration
+  - trainer-competency-portrait
+  card: cards/region-ecology-three-elements.md
+  frontmatter:
+    description: 适用：区域抓三件事：培训者、研修资源、研修机制，而不是发文件查材料。 典型情境——区域层面怎么推校本研修；区县教师发展中心做什么。触发信号：区域生态、培训者、研修资源、研修机制、regional ecology。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v21
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.trainer-competency-portrait
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: trainer-competency-portrait
+  title: 校本培训者能力画像框架
+  importance: high
+  importance_rationale: 第五章核心，含20条能力标准
+  one_liner: 校本培训者要「专业知识＋六项专业能力」，按画像选人比按职务指定靠谱。
+  intents:
+  - 校本培训者要什么能力
+  - 怎么培养培训者
+  - 培训负责人怎么选
+  keywords:
+  - 校本培训者
+  - 能力画像
+  - 专业知识
+  - 专业能力
+  - trainer competency
+  also_read:
+  - leader-eight-competencies
+  - region-ecology-three-elements
+  - internal-capacity-first
+  card: cards/trainer-competency-portrait.md
+  frontmatter:
+    description: 适用：校本培训者要「专业知识＋六项专业能力」，按画像选人比按职务指定靠谱。 典型情境——校本培训者要什么能力；怎么培养培训者。触发信号：校本培训者、能力画像、专业知识、专业能力、trainer competency。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v22
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.three-phrases-definition
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: three-phrases-definition
+  title: 为了学校、在学校中、基于学校三句话原则
+  importance: high
+  importance_rationale: 全书概念基石，避免与其他培训形式混淆
+  one_liner: 为了学校、在学校中、基于学校——三句话判断一件事算不算校本研修。
+  intents:
+  - 校本研修到底是什么
+  - 和校本教研校本培训什么区别
+  - 算不算校本研修
+  keywords:
+  - 校本研修
+  - 为了学校
+  - 在学校中
+  - 基于学校
+  - definition
+  also_read:
+  - five-system-elements
+  card: cards/three-phrases-definition.md
+  frontmatter:
+    description: 适用：为了学校、在学校中、基于学校——三句话判断一件事算不算校本研修。 典型情境——校本研修到底是什么；和校本教研校本培训什么区别。触发信号：校本研修、为了学校、在学校中、基于学校、definition。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v23
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.five-system-elements
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: five-system-elements
+  title: 校本研修五要素（系统论视角）
+  importance: medium
+  importance_rationale: 方案审核的检查清单
+  one_liner: 目标、内容、方式、管理、评价五要素齐备，方案才可执行。
+  intents:
+  - 研修方案要素齐不齐
+  - 方案怎么审
+  - 研修五要素是什么
+  keywords:
+  - 五要素
+  - 系统论
+  - 目标内容方式管理评价
+  - five elements
+  also_read:
+  - region-ecology-three-elements
+  - three-phrases-definition
+  card: cards/five-system-elements.md
+  frontmatter:
+    description: 适用：目标、内容、方式、管理、评价五要素齐备，方案才可执行。 典型情境——研修方案要素齐不齐；方案怎么审。触发信号：五要素、系统论、目标内容方式管理评价、five elements。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v24
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.internal-capacity-first
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: internal-capacity-first
+  title: 内生力原则：内部挖潜为主、本校专家解决本校问题
+  importance: high
+  importance_rationale: 第二章与第五章共同强调的资源观，对县乡学校尤其关键
+  one_liner: 先挖本校专家解决本校问题，外部资源是补充不是前提。
+  intents:
+  - 没有外部专家怎么办
+  - 怎么靠本校力量做研修
+  - 本校专家怎么用
+  keywords:
+  - 内生力
+  - 本校专家
+  - 内部挖潜
+  - 外部资源
+  - internal capacity
+  also_read:
+  - resource-three-types
+  - three-role-division
+  - trainer-competency-portrait
+  card: cards/internal-capacity-first.md
+  frontmatter:
+    description: 适用：先挖本校专家解决本校问题，外部资源是补充不是前提。 典型情境——没有外部专家怎么办；怎么靠本校力量做研修。触发信号：内生力、本校专家、内部挖潜、外部资源、internal capacity。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v25
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.culture-intrinsic-motivation
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: culture-intrinsic-motivation
+  title: 好的研修文化把外部驱动转为自觉专业学习
+  importance: medium
+  importance_rationale: 第二章文化建设三条路径
+  one_liner: 好的研修文化把「要我学」变成「我要学」，关键在民主平等关系与精细服务。
+  intents:
+  - 教师不愿参加研修
+  - 怎么激发内驱力
+  - 研修文化怎么建
+  keywords:
+  - 研修文化
+  - 内驱力
+  - 民主平等
+  - 管理服务
+  - intrinsic motivation
+  also_read:
+  - philosophy-six-shifts
+  - implementation-four-forces-five-dimensions
+  card: cards/culture-intrinsic-motivation.md
+  frontmatter:
+    description: 适用：好的研修文化把「要我学」变成「我要学」，关键在民主平等关系与精细服务。 典型情境——教师不愿参加研修；怎么激发内驱力。触发信号：研修文化、内驱力、民主平等、管理服务、intrinsic motivation。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v26
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.small-and-real-topic
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: small-and-real-topic
+  title: 研修主题"小而实"原则
+  importance: medium
+  importance_rationale: 主题确定的内容判据，与四步筛选互补
+  one_liner: 主题要小到一学期能做完、实到能在课堂上验证。
+  intents:
+  - 主题定多大合适
+  - 主题太虚
+  - 研修主题怎么表述
+  keywords:
+  - 小而实
+  - 主题表述
+  - 真问题
+  - small topic
+  also_read:
+  - topic-screening-and-series
+  card: cards/small-and-real-topic.md
+  frontmatter:
+    description: 适用：主题要小到一学期能做完、实到能在课堂上验证。 典型情境——主题定多大合适；主题太虚。触发信号：小而实、主题表述、真问题、small topic。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v27
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.needs-analysis-four-dimensions
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: needs-analysis-four-dimensions
+  title: 需求调研四维度诊断与工具研制链
+  importance: critical
+  importance_rationale: 第三章第一节完整方法，含调研工具与报告结构
+  one_liner: 社会、组织、岗位、教师四类需求都要问；先查文献政策、再问专家、最后才问教师本人。
+  intents:
+  - 需求调研怎么做
+  - 问卷怎么设计
+  - 调研结果怎么分析
+  - 需求报告怎么写
+  keywords:
+  - 需求调研
+  - 四维度
+  - 问卷
+  - 访谈
+  - 观察
+  - 三级指标
+  - needs analysis
+  also_read:
+  - four-step-implementation
+  - topic-screening-and-series
+  - precision-four-layer
+  card: cards/needs-analysis-four-dimensions.md
+  frontmatter:
+    description: 适用：社会、组织、岗位、教师四类需求都要问；先查文献政策、再问专家、最后才问教师本人。 典型情境——需求调研怎么做；问卷怎么设计。触发信号：需求调研、四维度、问卷、访谈、观察、三级指标。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v28
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.topic-screening-and-series
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: topic-screening-and-series
+  title: 研修主题四步筛选与系列化设计
+  importance: high
+  importance_rationale: 第三章第二节核心决策程序，含三类型三形态
+  one_liner: 重要性、挑战性、可行性、生长性四道闸，过不了就退回重提。
+  intents:
+  - 怎么从问题里选出研修主题
+  - 主题怎么系列化
+  - 主题值不值得做
+  keywords:
+  - 主题筛选
+  - 重要性
+  - 挑战性
+  - 可行性
+  - 生长性
+  - 系列化
+  - topic screening
+  also_read:
+  - four-step-implementation
+  - goal-setting-three-dimensions-abcd
+  - needs-analysis-four-dimensions
+  - small-and-real-topic
+  card: cards/topic-screening-and-series.md
+  frontmatter:
+    description: 适用：重要性、挑战性、可行性、生长性四道闸，过不了就退回重提。 典型情境——怎么从问题里选出研修主题；主题怎么系列化。触发信号：主题筛选、重要性、挑战性、可行性、生长性、系列化。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v29
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.goal-setting-three-dimensions-abcd
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: goal-setting-three-dimensions-abcd
+  title: 研修目标三维与 ABCD 表述法
+  importance: high
+  importance_rationale: 第三章目标设计工具，直接决定评价能否落地
+  one_liner: 目标写知识、能力、体验与发展三维，用ABCD法（主体＋行为＋条件＋程度）表述。
+  intents:
+  - 研修目标怎么写
+  - 目标太笼统
+  - 目标怎么可测
+  keywords:
+  - 研修目标
+  - 三维目标
+  - ABCD法则
+  - 可测
+  - SMART
+  - goal setting
+  also_read:
+  - kirkpatrick-four-levels-delayed
+  - topic-screening-and-series
+  - curriculum-four-principles
+  card: cards/goal-setting-three-dimensions-abcd.md
+  frontmatter:
+    description: 适用：目标写知识、能力、体验与发展三维，用ABCD法（主体＋行为＋条件＋程度）表述。 典型情境——研修目标怎么写；目标太笼统。触发信号：研修目标、三维目标、ABCD法则、可测、SMART、goal setting。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v30
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.curriculum-logic-five-types
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: curriculum-logic-five-types
+  title: 课程逻辑五型与活动序列设计
+  importance: high
+  importance_rationale: 第三章课程序列设计方法，解决活动碎片化
+  one_liner: 按P-T-C-P、教育研究逻辑、3W等五型选一条主线，活动才不会堆成散点。
+  intents:
+  - 研修活动怎么排序
+  - 课程逻辑怎么设计
+  - 活动堆成散点
+  keywords:
+  - 课程逻辑
+  - P-T-C-P
+  - 教育研究逻辑
+  - 3W
+  - 序列化
+  - curriculum logic
+  also_read:
+  - curriculum-module-structure
+  - training-method-selection
+  card: cards/curriculum-logic-five-types.md
+  frontmatter:
+    description: 适用：按P-T-C-P、教育研究逻辑、3W等五型选一条主线，活动才不会堆成散点。 典型情境——研修活动怎么排序；课程逻辑怎么设计。触发信号：课程逻辑、P-T-C-P、教育研究逻辑、3W、序列化、curriculum logic。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v31
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.implementation-four-forces-five-dimensions
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: implementation-four-forces-five-dimensions
+  title: 培训者四力 × 教师五维度实施激活框架
+  importance: critical
+  importance_rationale: 第三章第三节实施激活模型，现场组织直接可用
+  one_liner: 培训者用沟通力、掌控力、觉察力、发展力，撬动教师的内动力、外驱力、体验度、互动力、转化力。
+  intents:
+  - 研修现场怎么组织
+  - 教师不投入怎么办
+  - 怎么让研修真正发生
+  keywords:
+  - 四个力
+  - 五维度
+  - 沟通力
+  - 掌控力
+  - 内动力
+  - 互动力
+  - implementation
+  also_read:
+  - four-step-implementation
+  - culture-intrinsic-motivation
+  - reflection-and-retrospection-toolkit
+  card: cards/implementation-four-forces-five-dimensions.md
+  frontmatter:
+    description: 适用：培训者用沟通力、掌控力、觉察力、发展力，撬动教师的内动力、外驱力、体验度、互动力、转化力。 典型情境——研修现场怎么组织；教师不投入怎么办。触发信号：四个力、五维度、沟通力、掌控力、内动力、互动力。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v32
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.reflection-and-retrospection-toolkit
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: reflection-and-retrospection-toolkit
+  title: 教师反思与复盘工具链
+  importance: high
+  importance_rationale: 第三章反思工具链，把反思从形式变证据
+  one_liner: 关键事件、对比反思、鱼骨图、五个一，四种工具按场景选，别只写心得体会。
+  intents:
+  - 研修后怎么反思
+  - 复盘怎么做
+  - 反思只会写心得
+  keywords:
+  - 教学关键事件
+  - 对比性反思
+  - 鱼骨图
+  - 五个一
+  - 复盘
+  - reflection
+  also_read:
+  - outcome-internalization-cycle
+  - classroom-observation-1plus1
+  - implementation-four-forces-five-dimensions
+  card: cards/reflection-and-retrospection-toolkit.md
+  frontmatter:
+    description: 适用：关键事件、对比反思、鱼骨图、五个一，四种工具按场景选，别只写心得体会。 典型情境——研修后怎么反思；复盘怎么做。触发信号：教学关键事件、对比性反思、鱼骨图、五个一、复盘、reflection。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v33
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.full-process-evaluation-three-stages
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: full-process-evaluation-three-stages
+  title: 全程性评价三阶段（CIPP 本地化）
+  importance: critical
+  importance_rationale: 第三章第四节主干，含本地化CIPP评价表
+  one_liner: 设计评价、过程评价、效果评价三段全程跟，不能等结束才发问卷。
+  intents:
+  - 评价方案怎么设计
+  - CIPP怎么用
+  - 过程性评价怎么做
+  keywords:
+  - 全程性评价
+  - CIPP
+  - 设计评价
+  - 过程评价
+  - 效果评价
+  - process evaluation
+  also_read:
+  - four-step-implementation
+  - three-level-evaluation
+  - kirkpatrick-four-levels-delayed
+  card: cards/full-process-evaluation-three-stages.md
+  frontmatter:
+    description: 适用：设计评价、过程评价、效果评价三段全程跟，不能等结束才发问卷。 典型情境——评价方案怎么设计；CIPP怎么用。触发信号：全程性评价、CIPP、设计评价、过程评价、效果评价、process evaluation。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v34
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问
+- capability_id: cap.xiaoben-yanxiu.training-method-selection
+  revision: 1
+  status: active
+  aliases: []
+  supersedes: []
+  merged_into: null
+  split_into: []
+  slug: training-method-selection
+  title: 研修方式三类选型与匹配
+  importance: high
+  importance_rationale: 第三章方式选型，含三类方式的适用条件
+  one_liner: 课例研修、项目研究、课题研究三类按目标和资源选，方式错了内容再好也白搭。
+  intents:
+  - 用什么研修方式
+  - 课例研修怎么做
+  - 项目研究和课题研究怎么选
+  keywords:
+  - 课例研修
+  - 项目研究
+  - 课题研究
+  - 研修方式
+  - training method
+  also_read:
+  - classroom-observation-1plus1
+  - precision-four-layer
+  - curriculum-logic-five-types
+  card: cards/training-method-selection.md
+  frontmatter:
+    description: 适用：课例研修、项目研究、课题研究三类按目标和资源选，方式错了内容再好也白搭。 典型情境——用什么研修方式；课例研修怎么做。触发信号：课例研修、项目研究、课题研究、研修方式、training method。不适用于：与校本研修设计实施无关的纯信息查询、学科教学内容问题、单次讲座的事务安排。
+    tags:
+    - 校本研修
+    - 教师专业发展
+  source_evidence:
+  - source_id: src-main-book
+    location: 《中小学校本研修的设计与实施》v35
+  promotion:
+    destination: router
+    gate:
+      independent_intent: false
+      independent_contract: true
+      independent_run: true
+      independent_reuse: true
+      independent_eval: true
+    notes: 用户选择单一入口 skill，全部能力以能力卡形式经路由入口访问

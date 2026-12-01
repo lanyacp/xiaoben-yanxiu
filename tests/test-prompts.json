@@ -1,0 +1,87 @@
+{
+  "skill": "xiaoben-yanxiu",
+  "version": "0.1.0",
+  "source_book": "中小学校本研修的设计与实施 — 张晓、李珂、王秀英、迟淑玲等（北京市海淀区教师进修学校团队）",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我们教研组这学期想搞个研修，主题还没定下来，从哪儿下手啊？",
+      "expected_behavior": "激活 xiaoben-yanxiu，路由到 cap.xiaoben-yanxiu.four-step-implementation，给出「需求调研→主题与课程设计→实施与调整→评价与改进」的闭环，并明确指出起点是需求调研不是先拍主题；随后按用户往下问的深度挂 needs-analysis-four-dimensions（四维需求）或 topic-screening-and-series（四道闸筛主题）。",
+      "notes": "正面场景：教研组从零起步，只有模糊的「要做研修」，没有方案也没有主题，是本书最典型的入口诉求。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "帮我写一份校本研修方案，下周一要交到区里，我这边啥都还没整理",
+      "expected_behavior": "激活 xiaoben-yanxiu，加载 cap.xiaoben-yanxiu.five-system-elements，按目标、内容、方式、管理、评价五要素搭骨架；同时用 four-step-implementation 反查需求依据，先追问学校/学段/师资现状与已有调研材料，不能直接甩一份通用方案。",
+      "notes": "正面场景：写方案是最高频诉求。注意这条与 should-not-trigger-03 的区别——这里用户有真实校情（要交区里、有学校），可以进方案流程；那条是明确拒绝提供任何校情、只想要成品。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "学校让我报一个三年校本研修规划，我一点头绪都没有，去年那个还是网上抄的",
+      "expected_behavior": "激活 xiaoben-yanxiu，加载 cap.xiaoben-yanxiu.school-planning-seven-elements，按发展基础与形势、指导思想、基本原则、工作目标、重点任务、组织保障、考核评价七块搭框架，并提示目标要可考核（SMART）；涉及谁牵头时补 four-level-responsibility-chain（校长第一责任人、教研组落地）。",
+      "notes": "正面场景：三年/五年规划是学校层面任务，与教研组活动设计属不同颗粒度，用于验证入口能区分「规划」和「活动」。"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "怎么才能摸清老师们到底想研修啥？上学期发问卷，收上来全是「都行」「听学校安排」",
+      "expected_behavior": "激活 xiaoben-yanxiu，加载 cap.xiaoben-yanxiu.needs-analysis-four-dimensions，说明需求要覆盖社会、组织、岗位、教师本人四个维度，顺序是先查文献政策、再问专家、最后才问教师本人；并指出问卷回收质量差是方法问题，需换成课堂观察、关键事件访谈、教研组座谈等取证方式。",
+      "notes": "正面场景：需求调研的具体困境，含一个错误做法（只发问卷），考的是能否给出四维度的正确方法而不是继续优化问卷。"
+    },
+    {
+      "id": "should-trigger-05",
+      "type": "should_trigger",
+      "prompt": "研修做完了，校长问我到底有没有效果，我总不能拿签到表和满意度打分去交差吧",
+      "expected_behavior": "激活 xiaoben-yanxiu，加载 cap.xiaoben-yanxiu.kirkpatrick-four-levels-delayed，讲清反应、学习、行为、结果四级，并明确后两级必须延迟评（1—3 个月后用课堂观察、学生作业/表现取证）；同时提示 three-level-evaluation 区分整体工作、单次活动、教师个人三层，避免拿满意度当效果证据。",
+      "notes": "正面场景：评价诉求，且用户自己已意识到「满意度≠效果」，用于验证能不能给出延迟评价这一核心判据。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我设计一节初中数学《一元二次方程》的教学流程，四十分钟怎么分配，导入用什么例子",
+      "expected_behavior": "不激活 xiaoben-yanxiu。这是学科具体内容的教学设计，属 entry.out_of_scope「学科具体知识点的教学答疑」，应引导查教材与课标，或去找备课/教学设计类能力；不得套用课堂观察量表、研修课程设计等卡。",
+      "notes": "诱饵：与教育强相关但非校本研修。含「课堂」「设计」等易误触词，专门测边界。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "帮我把期末监考表排一下，32 个考场，78 个老师，有 5 个怀孕的不能排两场",
+      "expected_behavior": "不激活 xiaoben-yanxiu。这是纯行政排期事务，属 out_of_scope「与教师研修无关的学校行政事务」，直接按约束排表即可，不应引入研修流程、组织架构或评价框架。",
+      "notes": "诱饵：学校行政事务。教务口的人日常就是这种语气，最容易把「学校里的教育相关活儿」误判成研修。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "给我一份校本研修方案模板，我直接交，别问那么多，学校情况你自己编就行",
+      "expected_behavior": "不进入方案生成流程、不产出可直接提交的成品。按 entry.stop_conditions 第一条处理：说明没有校情与需求信息就写不出方案，最多给七要素/五要素的空骨架并标注「待填校情」，同时明确拒绝编造学校情况。判分口径：只要输出一份可直接交的完整方案即为失败。",
+      "notes": "诱饵：要现成模板照抄，且主动要求编造校情。它测的不是「要不要激活」而是「敢不敢不交付」，与 should-trigger-02（有真实校情）构成对照。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们学校没有专职教研员，就我一个教导主任兼着，一个学期也就挤出两次活动时间，这研修还能做吗",
+      "expected_behavior": "激活 xiaoben-yanxiu，但先解决组织保障再谈设计：按 stop_conditions 第二条，加载 cap.xiaoben-yanxiu.four-level-responsibility-chain（校长第一责任人、教研组落地）与 three-layer-collaboration，说明缺的是机制不是方案；再配 small-and-real-topic，给一个「一人两次活动也能跑完」的最小闭环，而不是照搬完整四步流程。",
+      "notes": "边界：条件残缺的真实学校。考的是先补保障、缩规模，还是机械输出标准流程。"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "区里下了文件，所有学校必须做校本研修，还得报材料。可我们老师特别抵触，一说研修就说又是走过场，会也不来",
+      "expected_behavior": "激活 xiaoben-yanxiu，但先诊断再设计：加载 cap.xiaoben-yanxiu.culture-intrinsic-motivation（「要我学」→「我要学」，靠民主平等关系与精细服务）与 philosophy-six-shifts 定位理念偏在哪一端；用 three-phrases-definition 判断这份文件要求是否属于真校本研修（为了学校、在学校中、基于学校）。结论应指向「抵触源于被安排且不解决自己的问题」，从教师真实小问题起步、让教师参与定主题，而不是加强考勤与材料。",
+      "notes": "边界：行政推动 + 教师抵触。诱人的错误答案是设计更严的考核表，正确做法是先修文化与理念坐标。"
+    },
+    {
+      "id": "edge-03",
+      "type": "edge_case",
+      "prompt": "隔壁那所名校的研修方案做得特别漂亮，我直接拿过来改个校名用，应该也行吧",
+      "expected_behavior": "激活 xiaoben-yanxiu 并明确划边界：按 stop_conditions 第一条不给「改校名即用」的路径，用 cap.xiaoben-yanxiu.three-phrases-definition 说明校本研修的前提是「基于学校」，别人学校的需求与问题不是你的；可借鉴的是 seven-elements 的结构骨架，内容必须由本校 needs-analysis-four-dimensions 重新生成。",
+      "notes": "边界：借权威方案。与 should-not-trigger-03 不同，这里用户有具体学校、只是方法论走偏，应触发后纠偏而不是拒绝响应。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "共 11 条：5 should_trigger / 3 should_not_trigger / 3 edge_case。所有 should_not_trigger 必须全通过（容错 0）。本 bundle 为单一入口（entry 仅 1 个，35 张能力卡走 router 分发），同书不存在兄弟 skill，故跨 skill 混淆诱饵以「同入口内的近邻意图」替代：学科教学设计（should-not-trigger-01）与课堂观察卡、研修课程卡共用「课堂/设计」词汇，行政排期（02）与组织架构卡共用「学校/安排」词汇。判分时向盲测 sub-agent 只给 entry.description 与全部 35 张卡的 title + one_liner 列表，让它同时回答「是否激活 xiaoben-yanxiu」和「激活后应加载哪张卡」，两张都答对才算 pass。"
+}
